@@ -71,6 +71,8 @@ resale: 17800
 
 Or paste JSON after `/eval`.
 
+For a full step-by-step guide to cloning this repo on another computer and testing the Telegram bot, see `TELEGRAM_MVP_TUTORIAL.md`.
+
 ## Notes
 
 The browser version remains fully local. The Telegram MVP intentionally does not use image AI yet; it reuses deterministic repair, risk, and bid logic so the loop is fast and predictable. A later production version can add photo analysis and validate model output against `schema/evaluation-result.schema.json`.
