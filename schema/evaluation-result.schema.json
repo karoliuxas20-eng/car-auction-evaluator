@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Damaged Car Auction Evaluation",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "car",
+    "damage",
+    "repairEstimate",
+    "risks",
+    "maxBid",
+    "verdict"
+  ],
+  "properties": {
+    "car": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["make", "model", "year"],
+      "properties": {
+        "make": { "type": "string" },
+        "model": { "type": "string" },
+        "year": { "type": "integer" }
+      }
+    },
+    "damage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["summary", "severity"],
+      "properties": {
+        "summary": { "type": "string" },
+        "severity": {
+          "type": "string",
+          "enum": ["light", "moderate", "heavy", "severe"]
+        }
+      }
+    },
+    "repairEstimate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["lowEur", "highEur", "mainCostDrivers"],
+      "properties": {
+        "lowEur": { "type": "integer", "minimum": 0 },
+        "highEur": { "type": "integer", "minimum": 0 },
+        "mainCostDrivers": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "risks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["area", "risk"],
+        "properties": {
+          "area": {
+            "type": "string",
+            "enum": ["engine", "cooling", "drivetrain", "frame", "alignment", "electronics", "airbags", "history", "resale"]
+          },
+          "risk": { "type": "string" }
+        }
+      }
+    },
+    "maxBid": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["amountUsd", "calculationBasis"],
+      "properties": {
+        "amountUsd": { "type": "integer", "minimum": 0 },
+        "calculationBasis": { "type": "string" }
+      }
+    },
+    "verdict": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["recommendation", "suitableFor", "reason"],
+      "properties": {
+        "recommendation": {
+          "type": "string",
+          "enum": ["buy", "risky", "avoid"]
+        },
+        "suitableFor": { "type": "string" },
+        "reason": { "type": "string" }
+      }
+    }
+  }
+}

@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Auction Decision Desk</title>
+    <link rel="stylesheet" href="src/styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="input-pane" aria-label="Auction listing intake">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Copart / IAAI evaluator</p>
+            <h1>Auction Decision Desk</h1>
+          </div>
+          <button class="ghost-button" id="sampleButton" type="button">Load sample</button>
+        </header>
+
+        <form id="evaluationForm" class="form-grid">
+          <section class="panel">
+            <div class="panel-heading">
+              <h2>Vehicle</h2>
+              <span class="step-badge">1</span>
+            </div>
+            <div class="grid two">
+              <label>
+                Platform
+                <select data-field="platform">
+                  <option value="Copart">Copart</option>
+                  <option value="IAAI">IAAI</option>
+                </select>
+              </label>
+              <label>
+                Listing URL
+                <input data-field="listingUrl" type="url" placeholder="https://">
+              </label>
+              <label>
+                Make
+                <input data-field="make" type="text" placeholder="Audi">
+              </label>
+              <label>
+                Model
+                <input data-field="model" type="text" placeholder="A6">
+              </label>
+              <label>
+                Year
+                <input data-field="year" type="number" min="1980" max="2027" placeholder="2018">
+              </label>
+              <label>
+                Mileage
+                <input data-field="mileage" type="number" min="0" step="1000" placeholder="132000">
+              </label>
+              <label>
+                Engine / fuel
+                <input data-field="engine" type="text" placeholder="2.0 TDI">
+              </label>
+              <label>
+                Run condition
+                <select data-field="runCondition">
+                  <option value="Run and Drive">Run and Drive</option>
+                  <option value="Starts">Starts</option>
+                  <option value="Engine Start Program">Engine Start Program</option>
+                  <option value="Unknown">Unknown</option>
+                  <option value="Does Not Start">Does Not Start</option>
+                </select>
+              </label>
+              <label>
+                Title
+                <select data-field="titleStatus">
+                  <option value="Salvage">Salvage</option>
+                  <option value="Clean">Clean</option>
+                  <option value="Certificate of Destruction">Certificate of Destruction</option>
+                  <option value="Non Repairable">Non Repairable</option>
+                </select>
+              </label>
+              <label>
+                Seller type
+                <select data-field="sellerType">
+                  <option value="Insurance">Insurance</option>
+                  <option value="Dealer">Dealer</option>
+                  <option value="Fleet">Fleet</option>
+                  <option value="Rental">Rental</option>
+                  <option value="Unknown">Unknown</option>
+                </select>
+              </label>
+            </div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-heading">
+              <h2>Damage</h2>
+              <span class="step-badge">2</span>
+            </div>
+            <div class="grid two">
+              <label>
+                Main damage
+                <select data-field="damageType">
+                  <option value="Front End">Front End</option>
+                  <option value="Rear End">Rear End</option>
+                  <option value="Side">Side</option>
+                  <option value="Minor Dents / Scratches">Minor Dents / Scratches</option>
+                  <option value="Hail">Hail</option>
+                  <option value="Mechanical">Mechanical</option>
+                  <option value="Undercarriage">Undercarriage</option>
+                  <option value="Flood">Flood</option>
+                  <option value="Burn">Burn</option>
+                  <option value="Rollover">Rollover</option>
+                  <option value="All Over">All Over</option>
+                  <option value="Vandalism">Vandalism</option>
+                </select>
+              </label>
+              <label>
+                Impact location
+                <select data-field="impactLocation">
+                  <option value="Front left">Front left</option>
+                  <option value="Front center">Front center</option>
+                  <option value="Front right">Front right</option>
+                  <option value="Rear left">Rear left</option>
+                  <option value="Rear center">Rear center</option>
+                  <option value="Rear right">Rear right</option>
+                  <option value="Left side">Left side</option>
+                  <option value="Right side">Right side</option>
+                  <option value="Roof">Roof</option>
+                  <option value="Undercarriage">Undercarriage</option>
+                  <option value="Multiple areas">Multiple areas</option>
+                  <option value="Unknown">Unknown</option>
+                </select>
+              </label>
+              <label>
+                Visible severity
+                <select data-field="visibleSeverity">
+                  <option value="Light">Light</option>
+                  <option value="Moderate" selected>Moderate</option>
+                  <option value="Heavy">Heavy</option>
+                  <option value="Severe">Severe</option>
+                </select>
+              </label>
+              <label>
+                Airbags
+                <select data-field="airbags">
+                  <option value="Not Deployed">Not Deployed</option>
+                  <option value="Unknown">Unknown</option>
+                  <option value="Driver / Passenger Deployed">Driver / Passenger Deployed</option>
+                  <option value="Curtain / Seat Deployed">Curtain / Seat Deployed</option>
+                  <option value="Multiple Deployed">Multiple Deployed</option>
+                </select>
+              </label>
+              <label>
+                Wheel / suspension
+                <select data-field="wheelSuspension">
+                  <option value="Looks straight">Looks straight</option>
+                  <option value="Wheel pushed back">Wheel pushed back</option>
+                  <option value="Wheel bent / broken">Wheel bent / broken</option>
+                  <option value="Unknown">Unknown</option>
+                </select>
+              </label>
+              <label>
+                Cooling pack
+                <select data-field="coolingDamage">
+                  <option value="Looks intact">Looks intact</option>
+                  <option value="Possible damage">Possible damage</option>
+                  <option value="Radiator / condenser damaged">Radiator / condenser damaged</option>
+                  <option value="Unknown">Unknown</option>
+                </select>
+              </label>
+              <label>
+                Structural signs
+                <select data-field="structuralSigns">
+                  <option value="No obvious signs">No obvious signs</option>
+                  <option value="Panel gaps / apron movement">Panel gaps / apron movement</option>
+                  <option value="Rail / quarter / pillar likely hit">Rail / quarter / pillar likely hit</option>
+                  <option value="Unknown">Unknown</option>
+                </select>
+              </label>
+              <label>
+                Electronics
+                <select data-field="electronicsState">
+                  <option value="Looks normal">Looks normal</option>
+                  <option value="Warning lights visible">Warning lights visible</option>
+                  <option value="Interior wet / electrical risk">Interior wet / electrical risk</option>
+                  <option value="Unknown">Unknown</option>
+                </select>
+              </label>
+            </div>
+            <label>
+              Image notes
+              <textarea data-field="imageNotes" rows="3" placeholder="Example: bumper missing, left headlight gone, hood bent, no visible coolant on ground"></textarea>
+            </label>
+          </section>
+
+          <section class="panel">
+            <div class="panel-heading">
+              <h2>Images</h2>
+              <span class="step-badge">3</span>
+            </div>
+            <label class="file-drop">
+              <input id="imageInput" type="file" accept="image/*" multiple>
+              <span>Upload 3-6 vehicle photos</span>
+            </label>
+            <div id="imageStatus" class="image-status">No images loaded</div>
+            <div id="imagePreview" class="image-preview" aria-live="polite"></div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-heading">
+              <h2>History</h2>
+              <span class="step-badge">4</span>
+            </div>
+            <div class="checks">
+              <label><input data-field="previousAccidents" type="checkbox"> Previous accidents</label>
+              <label><input data-field="mileageIssue" type="checkbox"> Mileage inconsistency</label>
+              <label><input data-field="commercialUse" type="checkbox"> Taxi / rental / fleet use</label>
+              <label><input data-field="priorAirbags" type="checkbox"> Prior airbag record</label>
+              <label><input data-field="serviceGap" type="checkbox"> Service history gap</label>
+            </div>
+            <label>
+              History notes
+              <textarea data-field="historyNotes" rows="3" placeholder="Previous salvage, ownership, auction repeats, Carfax notes"></textarea>
+            </label>
+          </section>
+
+          <section class="panel">
+            <div class="panel-heading">
+              <h2>Money</h2>
+              <span class="step-badge">5</span>
+            </div>
+            <div class="grid two">
+              <label>
+                EU resale value, EUR
+                <input data-field="resaleValueEur" type="number" min="0" step="100" placeholder="18000">
+              </label>
+              <label>
+                Target profit, EUR
+                <input data-field="targetProfitEur" type="number" min="0" step="100" value="2500">
+              </label>
+              <label>
+                Shipping + inland, EUR
+                <input data-field="shippingEur" type="number" min="0" step="100" value="1700">
+              </label>
+              <label>
+                Auction fees, EUR
+                <input data-field="auctionFeesEur" type="number" min="0" step="50" value="900">
+              </label>
+              <label>
+                Import / VAT reserve, EUR
+                <input data-field="importEur" type="number" min="0" step="100" value="0">
+              </label>
+              <label>
+                Prep / registration, EUR
+                <input data-field="prepEur" type="number" min="0" step="50" value="500">
+              </label>
+              <label>
+                EUR to USD
+                <input data-field="eurUsdRate" type="number" min="0.5" step="0.01" value="1.08">
+              </label>
+              <label>
+                Parts market
+                <select data-field="partsMarket">
+                  <option value="Common">Common</option>
+                  <option value="Normal" selected>Normal</option>
+                  <option value="Rare">Rare</option>
+                  <option value="Premium / dealer only">Premium / dealer only</option>
+                </select>
+              </label>
+            </div>
+          </section>
+
+          <div class="actions">
+            <button class="primary-button" type="submit">Evaluate</button>
+            <button class="secondary-button" id="resetButton" type="button">Reset</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="output-pane" aria-label="Evaluation output">
+        <div class="decision-header">
+          <div>
+            <p class="eyebrow">Decision output</p>
+            <h2 id="decisionTitle">Waiting for listing</h2>
+          </div>
+          <span id="riskPill" class="risk-pill neutral">No score</span>
+        </div>
+
+        <div class="metric-row">
+          <div class="metric">
+            <span>Repair range</span>
+            <strong id="repairMetric">EUR 0-0</strong>
+          </div>
+          <div class="metric">
+            <span>Max bid</span>
+            <strong id="bidMetric">USD 0</strong>
+          </div>
+          <div class="metric">
+            <span>Verdict</span>
+            <strong id="verdictMetric">-</strong>
+          </div>
+        </div>
+
+        <article class="decision-card">
+          <pre id="decisionText">Fill the listing details, upload photos, and run the evaluation.</pre>
+        </article>
+
+        <section class="panel prompt-panel">
+          <div class="panel-heading">
+            <h2>Vision Prompt</h2>
+            <button class="ghost-button" id="copyPromptButton" type="button">Copy</button>
+          </div>
+          <textarea id="promptOutput" rows="10" readonly></textarea>
+        </section>
+      </section>
+    </main>
+
+    <script src="src/app.js"></script>
+  </body>
+</html>

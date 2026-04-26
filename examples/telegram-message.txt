@@ -1,0 +1,21 @@
+/eval
+make: Audi
+model: A6 Avant
+year: 2018
+mileage: 148000
+damage: Front End
+severity: Moderate
+impact: Front left
+run: Run and Drive
+airbags: Not Deployed
+suspension: Wheel pushed back
+cooling: Possible damage
+structure: Panel gaps / apron movement
+electronics: Looks normal
+resale: 17800
+profit: 2500
+shipping: 1700
+fees: 900
+prep: 600
+servicegap: true
+history: One owner gap in service records after 2022.

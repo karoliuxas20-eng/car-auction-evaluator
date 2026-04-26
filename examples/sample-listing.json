@@ -1,0 +1,39 @@
+{
+  "platform": "Copart",
+  "listingUrl": "https://www.copart.com/lot/example",
+  "make": "Audi",
+  "model": "A6 Avant",
+  "year": 2018,
+  "mileage": 148000,
+  "engine": "2.0 TDI",
+  "runCondition": "Run and Drive",
+  "titleStatus": "Salvage",
+  "sellerType": "Insurance",
+  "damageType": "Front End",
+  "impactLocation": "Front left",
+  "visibleSeverity": "Moderate",
+  "airbags": "Not Deployed",
+  "wheelSuspension": "Wheel pushed back",
+  "coolingDamage": "Possible damage",
+  "structuralSigns": "Panel gaps / apron movement",
+  "electronicsState": "Looks normal",
+  "imageNotes": "Front bumper, left headlight, hood edge and left fender damaged. Wheel position looks slightly back. No interior airbag deployment visible.",
+  "history": {
+    "previousAccidents": false,
+    "mileageIssue": false,
+    "commercialUse": false,
+    "priorAirbags": false,
+    "serviceGap": true,
+    "notes": "One owner gap in service records after 2022."
+  },
+  "economics": {
+    "resaleValueEur": 17800,
+    "targetProfitEur": 2500,
+    "shippingEur": 1700,
+    "auctionFeesEur": 900,
+    "importEur": 0,
+    "prepEur": 600,
+    "eurUsdRate": 1.08,
+    "partsMarket": "Normal"
+  }
+}
